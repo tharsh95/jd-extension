@@ -1,0 +1,53 @@
+<!-- Open this file in browser to generate icon PNGs via canvas -->
+<!-- Right-click each canvas → "Save image as" → icon16.png, icon48.png, icon128.png -->
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  const pad = s * 0.1;
+
+  // Background rounded rect
+  ctx.fillStyle = '#6366f1';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.2);
+  ctx.fill();
+
+  // Document icon
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = s * 0.06;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const x = s * 0.28, y = s * 0.18, w = s * 0.44, h = s * 0.64;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + w * 0.6, y);
+  ctx.lineTo(x + w, y + h * 0.2);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Lines
+  const lineY1 = y + h * 0.45;
+  const lineY2 = y + h * 0.65;
+  ctx.beginPath();
+  ctx.moveTo(x + w * 0.2, lineY1);
+  ctx.lineTo(x + w * 0.8, lineY1);
+  ctx.moveTo(x + w * 0.2, lineY2);
+  ctx.lineTo(x + w * 0.6, lineY2);
+  ctx.stroke();
+}
+
+drawIcon(document.getElementById('c16'));
+drawIcon(document.getElementById('c48'));
+drawIcon(document.getElementById('c128'));
+</script>
+</body>
+</html>

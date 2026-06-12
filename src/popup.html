@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JD Extractor Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <h1 class="header-title">JD Extractor</h1>
+      </div>
+      <div class="header-right">
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <div id="userAvatar" class="avatar hidden" title="Account"></div>
+      </div>
+    </header>
+
+    <!-- Login View -->
+    <section id="loginView" class="view">
+      <div class="login-card">
+        <div class="login-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h2>Sign In</h2>
+        <p class="login-subtitle">Use the same Clerk account as your web app to sync JDs.</p>
+        <button type="button" class="btn btn-primary btn-full" id="clerkSignInBtn">
+          <span>Sign in with Clerk (browser)</span>
+        </button>
+        <p id="clerkHint" class="info-msg hidden"></p>
+        <!--
+        <details class="login-legacy">
+          <summary>Legacy: email &amp; password</summary>
+          <form id="loginForm">
+            <div class="input-group">
+              <label for="emailInput">Email</label>
+              <input type="email" id="emailInput" placeholder="you@example.com" required>
+            </div>
+            <div class="input-group">
+              <label for="passwordInput">Password</label>
+              <input type="password" id="passwordInput" placeholder="Your password" required>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </form>
+        </details>
+        -->
+        <div id="loginError" class="error-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- Main View -->
+    <section id="mainView" class="view hidden">
+      <!-- Site Badge -->
+      <div id="siteBadge" class="site-badge">
+        <span class="site-dot"></span>
+        <span id="siteName">Detecting...</span>
+      </div>
+
+      <!-- Status Bar -->
+      <div id="syncStatus" class="sync-status hidden">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="syncMsg">Synced to repository</span>
+      </div>
+
+      <!-- Extract Button -->
+      <button id="extractBtn" class="btn btn-extract">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Extract Job Description</span>
+      </button>
+
+      <!-- Result Card -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-header">
+          <h3 id="resultTitle" class="result-title"></h3>
+          <span id="resultCompany" class="result-company"></span>
+        </div>
+        <div class="result-meta">
+          <span id="resultLocation" class="meta-tag hidden">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span></span>
+          </span>
+          <span id="resultSalary" class="meta-tag hidden">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <span></span>
+          </span>
+        </div>
+        <div class="result-description" id="resultDescription"></div>
+        <div id="resultSkills" class="result-skills hidden"></div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+          <button id="copyBtn" class="btn btn-secondary" title="Copy JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+          <button id="saveBtn" class="btn btn-primary" title="Save to repository">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            <span>Save to Repo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div id="historySection" class="history-section hidden">
+        <div class="history-header">
+          <h4>Recent Extractions</h4>
+          <button id="clearHistoryBtn" class="btn-link-sm">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="settingsView" class="view hidden">
+      <div class="settings-header">
+        <button id="backBtn" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h3>Settings</h3>
+      </div>
+      <div class="settings-body">
+        <div class="setting-group">
+          <label>API endpoint</label>
+          <input type="url" id="apiUrlInput" placeholder="https://your-app.com/api" class="setting-input">
+        </div>
+        <div class="setting-group">
+          <label>Clerk bridge page</label>
+          <input type="url" id="clerkBridgeUrlInput" placeholder="https://your-app.com/jd-extension-clerk" class="setting-input">
+          <p class="setting-hint">Full URL of the page that calls Clerk <code>getToken()</code> and sends it to this extension. Leave blank to use <code>{API origin}/jd-extension-clerk</code>.</p>
+        </div>
+        <div class="setting-group">
+          <label>Auto-save on extract</label>
+          <label class="toggle">
+            <input type="checkbox" id="autoSaveToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <label>Include raw HTML</label>
+          <label class="toggle">
+            <input type="checkbox" id="includeHtmlToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group setting-group-stack">
+          <label>Keyboard shortcut</label>
+          <p class="setting-hint">Shortcuts are saved in <strong>your Chrome profile only</strong>. If the suggested combo (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>Y</kbd> on Mac, <kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>Y</kbd> on Windows) conflicts, choose your own.</p>
+          <p class="shortcut-current"><span class="setting-label-sm">Your shortcut:</span> <strong id="shortcutDisplay">—</strong></p>
+          <button type="button" id="openShortcutSettingsBtn" class="btn btn-secondary btn-full">Open Chrome shortcut settings…</button>
+        </div>
+
+        <button id="logoutBtn" class="btn btn-danger btn-full">Sign Out</button>
+        <p class="version-text">JD Extractor Pro v2.0.0</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
